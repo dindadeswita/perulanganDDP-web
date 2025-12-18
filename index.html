@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Form Pembagian Angka</title>
+
+<style>
+body {
+    background-color: #fff8e1;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: #ffffff;
+    width: 520px;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #d7b98e;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #5d4037;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: block;
+    color: #5d4037;
+}
+
+input, button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #d7b98e;
+    font-size: 14px;
+}
+
+button {
+    background-color: #8d6e63;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #6d4c41;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #d7b98e;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background-color: #ffe0b2;
+    color: #5d4037;
+}
+
+.angka {
+    display: inline-block;
+    padding: 4px 8px;
+    margin: 2px;
+    border: 1px solid #d7b98e;
+    border-radius: 4px;
+    background-color: #fff3cd;
+    color: #5d4037;
+}
+
+.hasil-bold {
+    font-weight: bold;
+    color: #4e342e;
+}
+
+.error {
+    font-weight: bold;
+    color: #b71c1c;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Form Pembagian Angka</h2>
+
+<label>Masukkan Nilai</label>
+<input type="number" id="nilai" placeholder="Contoh: 15">
+
+<label>Dibagi</label>
+<input type="number" id="pembagi" placeholder="3 / 5 / 15">
+
+<button onclick="proses()">Proses</button>
+
+<table>
+<tr>
+    <th>Perulangan Angka</th>
+    <th>Hasil</th>
+</tr>
+<tbody id="history"></tbody>
+</table>
+</div>
+
+<script>
+function proses() {
+    let nilai = parseInt(document.getElementById("nilai").value);
+    let pembagi = parseInt(document.getElementById("pembagi").value);
+    let history = document.getElementById("history");
+
+    if (isNaN(nilai) || isNaN(pembagi)) {
+        history.innerHTML += `
+        <tr>
+            <td>-</td>
+            <td class="error">Input tidak valid</td>
+        </tr>`;
+        return;
+    }
+
+    if (nilai % pembagi !== 0) {
+        history.innerHTML += `
+        <tr>
+            <td>-</td>
+            <td class="error">Tidak habis dibagi</td>
+        </tr>`;
+        return;
+    }
+
+    let hasilBagi = nilai / pembagi;
+    let i = 1;
+    let perulangan = "";
+    while (i <= hasilBagi) {
+        perulangan += `<span class="angka">${i}</span>`;
+        i++;
+    }
+
+    let hasil = "";
+    for (let j = 0; j < 1; j++) {
+        if (pembagi === 3) hasil = "TI";
+        else if (pembagi === 5) hasil = "Unindra";
+        else if (pembagi === 15) hasil = "WEB";
+    }
+
+    history.innerHTML += `
+    <tr>
+        <td>${perulangan}</td>
+        <td class="hasil-bold">${hasil}</td>
+    </tr>
+    `;
+}
+</script>
+
+</body>
+</html>
